@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cap. I – Noções sobre Erros · Cálculo Numérico</title>
+<link rel="icon" href="assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [{left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}], ignoredTags: ['textarea', 'pre', 'code']})"></script>
+<script defer src="assets/py.js"></script>
+</head>
+<body>
+<header class="topo"><div class="faixa">
+<nav class="trilha"><a href="index.html">← Página da disciplina</a></nav>
+<div class="inst">UFMT · Licenciatura em Matemática a distância · 2027/1</div>
+<h1>Cap. I – Noções sobre Erros</h1>
+<div class="sub">Programas em Python do fascículo, para rodar no navegador</div>
+</div></header>
+<main>
+
+<p>Os programas desta página são os do Capítulo I do fascículo (págs. 1 a 16). Clique em <strong>Executar</strong>
+para rodar cada um; você pode alterá-los livremente.</p>
+<p><a class="botao" href="https://colab.research.google.com/github/Reinaldo194/pagina-pessoal/blob/main/calculo-numerico/notebooks/cap1.ipynb" target="_blank" rel="noopener">Abrir no Google Colab</a> <a class="botao" href="notebooks/cap1.ipynb" download>Baixar o notebook (.ipynb)</a></p>
+<div class="bloco" id="codigo1">
+<div class="onde">Por que estudar erros?</div>
+<h3>0,1 + 0,2 no computador</h3>
+<div class="texto"><p>Abra o Python e calcule a soma \(0{,}1+0{,}2\). O resultado não é exatamente 0,3, e a comparação com 0,3 dá <code>False</code>.</p></div>
+<div class="celula">
+<textarea spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Código: 0,1 + 0,2 no computador">print(0.1 + 0.2)
+print(0.1 + 0.2 == 0.3)
+</textarea>
+<div class="barra"><button class="botao principal executar">Executar</button><button class="botao restaurar">Restaurar</button><span class="dica">Ctrl+Enter executa</span></div>
+<pre class="saida"></pre>
+</div>
+<div class="texto"></div>
+<div class="experimente"><strong>Experimente</strong><ul><li>Troque a conta por <code>0.5 + 0.25 == 0.75</code>. Por que agora o resultado é <code>True</code>? (Pense em como 0,5 e 0,25 se escrevem na base 2.)</li><li>Calcule <code>1 - 0.9</code> e <code>0.1 * 3</code>. Os resultados são exatamente o que você esperava?</li></ul></div>
+</div>
+<div class="bloco" id="codigo2">
+<div class="onde">Propagação de erros</div>
+<h3>Simulando uma máquina de \(t\) algarismos</h3>
+<div class="texto"><p>A função abaixo arredonda um número para \(t\) algarismos significativos, o que permite repetir os exemplos deste capítulo. A segunda parte mostra a soma de dez parcelas iguais a \(0{,}1\) em precisão dupla.</p></div>
+<div class="celula">
+<textarea spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Código: Simulando uma máquina de \(t\) algarismos">from math import floor, log10
+
+def fl(x, t=4):
+    &quot;&quot;&quot;Arredonda x para t algarismos significativos.&quot;&quot;&quot;
+    if x == 0:
+        return 0.0
+    e = floor(log10(abs(x))) + 1     # expoente na base 10
+    return round(x / 10**e, t) * 10**e
+
+print(fl(1000 + 0.4))            # 1000.0
+print(fl(1000 + fl(0.4 + 0.4)))  # 1001.0
+
+soma = 0.0
+for k in range(10):
+    soma = soma + 0.1
+print(soma)                      # 0.9999999999999999
+</textarea>
+<div class="barra"><button class="botao principal executar">Executar</button><button class="botao restaurar">Restaurar</button><span class="dica">Ctrl+Enter executa</span></div>
+<pre class="saida"></pre>
+</div>
+<div class="texto"></div>
+<div class="experimente"><strong>Experimente</strong><ul><li>Refaça o exemplo do cancelamento: com <code>from math import sqrt</code>, compare <code>fl(fl(sqrt(1001)) - fl(sqrt(1000)))</code> com <code>fl(1 / fl(sqrt(1001) + sqrt(1000)))</code>, para <code>t=4</code>.</li><li>Some 0,1 cem vezes e mil vezes. O erro aumenta?</li></ul></div>
+</div>
+<div class="bloco" id="rascunho">
+<h3>Seu espaço</h3>
+<div class="texto"><p>Escreva aqui os seus programas, por exemplo para resolver os exercícios do capítulo. Copie as
+funções de que precisar dos quadros acima: cada quadro roda separado dos outros.</p></div>
+<div class="celula">
+<textarea spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Seu código" placeholder="print('Olá, Cálculo Numérico!')"></textarea>
+<div class="barra"><button class="botao principal executar">Executar</button><button class="botao restaurar">Limpar</button><span class="dica">Ctrl+Enter executa</span></div>
+<pre class="saida"></pre>
+</div>
+</div>
+<nav class="navcap"><span></span><a href="cap2.html">Cap. II: Raízes de Funções →</a></nav>
+
+</main>
+<footer>Cálculo Numérico · Prof. Reinaldo de Marchi · Instituto de Matemática e Estatística (IME/UFMT).
+Os programas rodam no seu navegador com o <a href="https://pyodide.org">Pyodide</a>; nada é instalado nem enviado.</footer>
+</body>
+</html>

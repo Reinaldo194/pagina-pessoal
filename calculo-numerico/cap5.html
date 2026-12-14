@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cap. V – Derivação e Integração Numérica · Cálculo Numérico</title>
+<link rel="icon" href="assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [{left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}], ignoredTags: ['textarea', 'pre', 'code']})"></script>
+<script defer src="assets/py.js"></script>
+</head>
+<body>
+<header class="topo"><div class="faixa">
+<nav class="trilha"><a href="index.html">← Página da disciplina</a></nav>
+<div class="inst">UFMT · Licenciatura em Matemática a distância · 2027/1</div>
+<h1>Cap. V – Derivação e Integração Numérica</h1>
+<div class="sub">Programas em Python do fascículo, para rodar no navegador</div>
+</div></header>
+<main>
+
+<p>Os programas desta página são os do Capítulo V do fascículo (págs. 63 a 73). Clique em <strong>Executar</strong>
+para rodar cada um; você pode alterá-los livremente.</p>
+<p><a class="botao" href="https://colab.research.google.com/github/Reinaldo194/pagina-pessoal/blob/main/calculo-numerico/notebooks/cap5.ipynb" target="_blank" rel="noopener">Abrir no Google Colab</a> <a class="botao" href="notebooks/cap5.ipynb" download>Baixar o notebook (.ipynb)</a></p>
+<div class="bloco" id="codigo1">
+<div class="onde">Integração numérica</div>
+<h3>Regras dos trapézios e de Simpson</h3>
+<div class="texto"></div>
+<div class="celula">
+<textarea spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Código: Regras dos trapézios e de Simpson">import numpy as np
+
+def trapezios(f, a, b, n):
+    x = np.linspace(a, b, n + 1)
+    y = f(x)
+    h = (b - a) / n
+    return h / 2 * (y[0] + 2 * sum(y[1:-1]) + y[-1])
+
+def simpson(f, a, b, n):          # n deve ser par
+    x = np.linspace(a, b, n + 1)
+    y = f(x)
+    h = (b - a) / n
+    return h / 3 * (y[0] + 4 * sum(y[1:-1:2])
+                    + 2 * sum(y[2:-1:2]) + y[-1])
+
+f = lambda x: np.exp(-x**2)
+print(trapezios(f, 0, 1, 4), simpson(f, 0, 1, 4))
+# 0.742984...  0.746855...
+</textarea>
+<div class="barra"><button class="botao principal executar">Executar</button><button class="botao restaurar">Restaurar</button><span class="dica">Ctrl+Enter executa</span></div>
+<pre class="saida"></pre>
+</div>
+<div class="texto"></div>
+<div class="experimente"><strong>Experimente</strong><ul><li>Dobre <code>n</code> (8, 16, 32) e compare com o valor de referência 0.746824132812427. O erro dos trapézios cai cerca de 4 vezes, e o de Simpson cerca de 16 vezes?</li><li>Aproxime \(\ln 3 = \int_1^3 \frac{1}{x}\,dx\) com <code>f = lambda x: 1 / x</code>.</li></ul></div>
+</div>
+<div class="bloco" id="rascunho">
+<h3>Seu espaço</h3>
+<div class="texto"><p>Escreva aqui os seus programas, por exemplo para resolver os exercícios do capítulo. Copie as
+funções de que precisar dos quadros acima: cada quadro roda separado dos outros.</p></div>
+<div class="celula">
+<textarea spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Seu código" placeholder="print('Olá, Cálculo Numérico!')"></textarea>
+<div class="barra"><button class="botao principal executar">Executar</button><button class="botao restaurar">Limpar</button><span class="dica">Ctrl+Enter executa</span></div>
+<pre class="saida"></pre>
+</div>
+</div>
+<nav class="navcap"><a href="cap4.html">← Cap. IV: Aproximação Polinomial</a><a href="cap6.html">Cap. VI: Solução Numérica de Equações Diferenciais →</a></nav>
+
+</main>
+<footer>Cálculo Numérico · Prof. Reinaldo de Marchi · Instituto de Matemática e Estatística (IME/UFMT).
+Os programas rodam no seu navegador com o <a href="https://pyodide.org">Pyodide</a>; nada é instalado nem enviado.</footer>
+</body>
+</html>
