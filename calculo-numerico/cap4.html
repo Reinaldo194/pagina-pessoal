@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cap. IV – Aproximação Polinomial · Cálculo Numérico</title>
+<link rel="icon" href="assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [{left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}], ignoredTags: ['textarea', 'pre', 'code']})"></script>
+<script defer src="assets/py.js"></script>
+</head>
+<body>
+<header class="topo"><div class="faixa">
+<nav class="trilha"><a href="index.html">← Página da disciplina</a></nav>
+<div class="inst">UFMT · Licenciatura em Matemática a distância · 2027/1</div>
+<h1>Cap. IV – Aproximação Polinomial</h1>
+<div class="sub">Programas em Python do fascículo, para rodar no navegador</div>
+</div></header>
+<main>
+
+<p>Os programas desta página são os do Capítulo IV do fascículo (págs. 49 a 63). Clique em <strong>Executar</strong>
+para rodar cada um; você pode alterá-los livremente.</p>
+<p><a class="botao" href="https://colab.research.google.com/github/Reinaldo194/pagina-pessoal/blob/main/calculo-numerico/notebooks/cap4.ipynb" target="_blank" rel="noopener">Abrir no Google Colab</a> <a class="botao" href="notebooks/cap4.ipynb" download>Baixar o notebook (.ipynb)</a></p>
+<div class="bloco" id="codigo1">
+<div class="onde">Método dos Mínimos Quadrados</div>
+<h3>Interpolação e ajustes com <code>numpy</code></h3>
+<div class="texto"></div>
+<div class="celula">
+<textarea spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Código: Interpolação e ajustes com &lt;code&gt;numpy&lt;/code&gt;">import numpy as np
+
+# Interpolação: grau = número de pontos - 1
+x = [1, 4, 9];  y = [1, 2, 3]
+c = np.polyfit(x, y, 2)        # coeficientes, do maior grau ao menor
+print(c, np.polyval(c, 5))     # [-0.0167 0.4167 0.6]  2.2667
+
+# Mínimos quadrados: reta (grau 1)
+m = [50, 100, 150, 200, 250]
+d = [1.3, 2.4, 3.6, 4.7, 5.9]
+print(np.polyfit(m, d, 1))     # [0.023 0.13]
+
+# Ajuste exponencial por linearização
+t = np.arange(6)
+N = np.array([100, 148, 220, 330, 490, 727])
+b, A = np.polyfit(t, np.log(N), 1)
+print(np.exp(A), b)            # 99.7  0.3976
+</textarea>
+<div class="barra"><button class="botao principal executar">Executar</button><button class="botao restaurar">Restaurar</button><span class="dica">Ctrl+Enter executa</span></div>
+<pre class="saida"></pre>
+</div>
+<div class="texto"></div>
+<div class="experimente"><strong>Experimente</strong><ul><li>Use grau 1 com os três primeiros pontos (<code>np.polyfit(x, y, 1)</code>): agora é um ajuste, não uma interpolação. A reta passa pelos pontos?</li><li>Calcule o valor da reta de mínimos quadrados em 300 com <code>np.polyval</code>.</li></ul></div>
+</div>
+<div class="bloco" id="rascunho">
+<h3>Seu espaço</h3>
+<div class="texto"><p>Escreva aqui os seus programas, por exemplo para resolver os exercícios do capítulo. Copie as
+funções de que precisar dos quadros acima: cada quadro roda separado dos outros.</p></div>
+<div class="celula">
+<textarea spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Seu código" placeholder="print('Olá, Cálculo Numérico!')"></textarea>
+<div class="barra"><button class="botao principal executar">Executar</button><button class="botao restaurar">Limpar</button><span class="dica">Ctrl+Enter executa</span></div>
+<pre class="saida"></pre>
+</div>
+</div>
+<nav class="navcap"><a href="cap3.html">← Cap. III: Solução de Sistemas Lineares</a><a href="cap5.html">Cap. V: Derivação e Integração Numérica →</a></nav>
+
+</main>
+<footer>Cálculo Numérico · Prof. Reinaldo de Marchi · Instituto de Matemática e Estatística (IME/UFMT).
+Os programas rodam no seu navegador com o <a href="https://pyodide.org">Pyodide</a>; nada é instalado nem enviado.</footer>
+</body>
+</html>

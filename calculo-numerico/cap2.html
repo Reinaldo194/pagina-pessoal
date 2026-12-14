@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cap. II – Raízes de Funções · Cálculo Numérico</title>
+<link rel="icon" href="assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [{left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}], ignoredTags: ['textarea', 'pre', 'code']})"></script>
+<script defer src="assets/py.js"></script>
+</head>
+<body>
+<header class="topo"><div class="faixa">
+<nav class="trilha"><a href="index.html">← Página da disciplina</a></nav>
+<div class="inst">UFMT · Licenciatura em Matemática a distância · 2027/1</div>
+<h1>Cap. II – Raízes de Funções</h1>
+<div class="sub">Programas em Python do fascículo, para rodar no navegador</div>
+</div></header>
+<main>
+
+<p>Os programas desta página são os do Capítulo II do fascículo (págs. 17 a 33). Clique em <strong>Executar</strong>
+para rodar cada um; você pode alterá-los livremente.</p>
+<p><a class="botao" href="https://colab.research.google.com/github/Reinaldo194/pagina-pessoal/blob/main/calculo-numerico/notebooks/cap2.ipynb" target="_blank" rel="noopener">Abrir no Google Colab</a> <a class="botao" href="notebooks/cap2.ipynb" download>Baixar o notebook (.ipynb)</a></p>
+<div class="bloco" id="codigo1">
+<div class="onde">Método da Bisseção</div>
+<h3>Bisseção</h3>
+<div class="texto"></div>
+<div class="celula">
+<textarea spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Código: Bisseção">def bissecao(f, a, b, eps=1e-6, kmax=100):
+    if f(a) * f(b) &gt;= 0:
+        raise ValueError(&quot;f(a) e f(b) devem ter sinais opostos&quot;)
+    for k in range(1, kmax + 1):
+        x = (a + b) / 2
+        if f(a) * f(x) &lt; 0:
+            b = x
+        else:
+            a = x
+        if b - a &lt; eps:
+            break
+    return (a + b) / 2, k
+
+f = lambda x: x**3 - 9*x + 3
+print(bissecao(f, 0, 1))     # (0.3376088..., 20)
+</textarea>
+<div class="barra"><button class="botao principal executar">Executar</button><button class="botao restaurar">Restaurar</button><span class="dica">Ctrl+Enter executa</span></div>
+<pre class="saida"></pre>
+</div>
+<div class="texto"></div>
+<div class="experimente"><strong>Experimente</strong><ul><li>Mude a tolerância para <code>eps=1e-10</code>. Quantas iterações foram necessárias? Confira com a fórmula \(k > \log_2\frac{b-a}{\varepsilon}\).</li><li>Use o intervalo <code>(2, 3)</code> para achar outra raiz da mesma função.</li><li>Tente <code>bissecao(f, 1, 2)</code>. O que acontece, e por quê?</li></ul></div>
+</div>
+<div class="bloco" id="codigo2">
+<div class="onde">Método de Newton-Raphson</div>
+<h3>Método de Newton</h3>
+<div class="texto"></div>
+<div class="celula">
+<textarea spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Código: Método de Newton">def newton(f, df, x0, eps=1e-10, kmax=50):
+    x = x0
+    for k in range(1, kmax + 1):
+        x_novo = x - f(x) / df(x)
+        if abs(x_novo - x) &lt; eps:
+            return x_novo, k
+        x = x_novo
+    raise RuntimeError(&quot;não convergiu&quot;)
+
+f  = lambda x: x**3 - 9*x + 3
+df = lambda x: 3*x**2 - 9
+print(newton(f, df, 0.5))     # (0.33760895596583..., 4)
+</textarea>
+<div class="barra"><button class="botao principal executar">Executar</button><button class="botao restaurar">Restaurar</button><span class="dica">Ctrl+Enter executa</span></div>
+<pre class="saida"></pre>
+</div>
+<div class="texto"></div>
+<div class="experimente"><strong>Experimente</strong><ul><li>Comece em <code>x0 = 2.5</code> e em <code>x0 = -3</code>. Para qual raiz o método converge em cada caso?</li><li>Teste o exemplo do ciclo: <code>f = lambda x: x**3 - 2*x + 2</code>, <code>df = lambda x: 3*x**2 - 2</code> e <code>x0 = 0</code>.</li><li>Calcule \(\sqrt{10}\) pelo método de Herão: <code>f = lambda x: x**2 - 10</code>.</li></ul></div>
+</div>
+<div class="bloco" id="rascunho">
+<h3>Seu espaço</h3>
+<div class="texto"><p>Escreva aqui os seus programas, por exemplo para resolver os exercícios do capítulo. Copie as
+funções de que precisar dos quadros acima: cada quadro roda separado dos outros.</p></div>
+<div class="celula">
+<textarea spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Seu código" placeholder="print('Olá, Cálculo Numérico!')"></textarea>
+<div class="barra"><button class="botao principal executar">Executar</button><button class="botao restaurar">Limpar</button><span class="dica">Ctrl+Enter executa</span></div>
+<pre class="saida"></pre>
+</div>
+</div>
+<nav class="navcap"><a href="cap1.html">← Cap. I: Noções sobre Erros</a><a href="cap3.html">Cap. III: Solução de Sistemas Lineares →</a></nav>
+
+</main>
+<footer>Cálculo Numérico · Prof. Reinaldo de Marchi · Instituto de Matemática e Estatística (IME/UFMT).
+Os programas rodam no seu navegador com o <a href="https://pyodide.org">Pyodide</a>; nada é instalado nem enviado.</footer>
+</body>
+</html>

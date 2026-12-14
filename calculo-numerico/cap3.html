@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cap. III – Solução de Sistemas Lineares · Cálculo Numérico</title>
+<link rel="icon" href="assets/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {delimiters: [{left: '\\(', right: '\\)', display: false}, {left: '\\[', right: '\\]', display: true}], ignoredTags: ['textarea', 'pre', 'code']})"></script>
+<script defer src="assets/py.js"></script>
+</head>
+<body>
+<header class="topo"><div class="faixa">
+<nav class="trilha"><a href="index.html">← Página da disciplina</a></nav>
+<div class="inst">UFMT · Licenciatura em Matemática a distância · 2027/1</div>
+<h1>Cap. III – Solução de Sistemas Lineares</h1>
+<div class="sub">Programas em Python do fascículo, para rodar no navegador</div>
+</div></header>
+<main>
+
+<p>Os programas desta página são os do Capítulo III do fascículo (págs. 34 a 48). Clique em <strong>Executar</strong>
+para rodar cada um; você pode alterá-los livremente.</p>
+<p><a class="botao" href="https://colab.research.google.com/github/Reinaldo194/pagina-pessoal/blob/main/calculo-numerico/notebooks/cap3.ipynb" target="_blank" rel="noopener">Abrir no Google Colab</a> <a class="botao" href="notebooks/cap3.ipynb" download>Baixar o notebook (.ipynb)</a></p>
+<div class="bloco" id="codigo1">
+<div class="onde">Método de Eliminação de Gauss</div>
+<h3>Eliminação de Gauss com pivoteamento parcial</h3>
+<div class="texto"></div>
+<div class="celula">
+<textarea spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Código: Eliminação de Gauss com pivoteamento parcial">import numpy as np
+
+def gauss(A, b):
+    A = np.array(A, dtype=float)
+    b = np.array(b, dtype=float)
+    n = len(b)
+    for k in range(n - 1):
+        p = k + np.argmax(abs(A[k:, k]))   # linha do pivô
+        A[[k, p]] = A[[p, k]]              # troca as linhas k e p
+        b[[k, p]] = b[[p, k]]
+        for i in range(k + 1, n):
+            m = A[i, k] / A[k, k]
+            A[i, k:] = A[i, k:] - m * A[k, k:]
+            b[i] = b[i] - m * b[k]
+    x = np.zeros(n)                        # substituição retroativa
+    for i in range(n - 1, -1, -1):
+        x[i] = (b[i] - A[i, i+1:] @ x[i+1:]) / A[i, i]
+    return x
+
+print(gauss([[2, 1, 1], [4, 4, 3], [6, 7, 4]], [7, 21, 32]))
+# [1. 2. 3.]
+</textarea>
+<div class="barra"><button class="botao principal executar">Executar</button><button class="botao restaurar">Restaurar</button><span class="dica">Ctrl+Enter executa</span></div>
+<pre class="saida"></pre>
+</div>
+<div class="texto"><p>Na prática, usa-se a função pronta <code>np.linalg.solve(A, b)</code>, que faz a mesma coisa de forma otimizada.</p></div>
+<div class="experimente"><strong>Experimente</strong><ul><li>Resolva o sistema da lanchonete: <code>gauss([[2, 1, 1], [1, 2, 1], [1, 1, 3]], [25, 23, 30])</code>.</li><li>Compare com a função pronta: acrescente <code>print(np.linalg.solve([[2, 1, 1], [4, 4, 3], [6, 7, 4]], [7, 21, 32]))</code>.</li></ul></div>
+</div>
+<div class="bloco" id="codigo2">
+<div class="onde">Métodos iterativos</div>
+<h3>Método de Gauss-Seidel</h3>
+<div class="texto"></div>
+<div class="celula">
+<textarea spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Código: Método de Gauss-Seidel">import numpy as np
+
+def gauss_seidel(A, b, x0, eps=1e-3, kmax=100):
+    A = np.array(A, dtype=float)
+    x = np.array(x0, dtype=float)
+    n = len(b)
+    for k in range(1, kmax + 1):
+        x_ant = x.copy()
+        for i in range(n):
+            s = A[i, :i] @ x[:i] + A[i, i+1:] @ x[i+1:]
+            x[i] = (b[i] - s) / A[i, i]
+        d = max(abs(x - x_ant)) / max(abs(x))
+        if d &lt; eps:
+            return x, k
+    raise RuntimeError(&quot;não convergiu&quot;)
+
+A = [[10, 2, 1], [1, 5, 1], [2, 3, 10]]
+print(gauss_seidel(A, [7, -8, 6], [0, 0, 0]))
+</textarea>
+<div class="barra"><button class="botao principal executar">Executar</button><button class="botao restaurar">Restaurar</button><span class="dica">Ctrl+Enter executa</span></div>
+<pre class="saida"></pre>
+</div>
+<div class="texto"></div>
+<div class="experimente"><strong>Experimente</strong><ul><li>Diminua a tolerância para <code>eps=1e-8</code> e veja quantas iterações a mais são necessárias.</li><li>Troque a ordem das equações (as linhas de <code>A</code> e os elementos de <code>b</code>) e veja se o método ainda converge.</li></ul></div>
+</div>
+<div class="bloco" id="rascunho">
+<h3>Seu espaço</h3>
+<div class="texto"><p>Escreva aqui os seus programas, por exemplo para resolver os exercícios do capítulo. Copie as
+funções de que precisar dos quadros acima: cada quadro roda separado dos outros.</p></div>
+<div class="celula">
+<textarea spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Seu código" placeholder="print('Olá, Cálculo Numérico!')"></textarea>
+<div class="barra"><button class="botao principal executar">Executar</button><button class="botao restaurar">Limpar</button><span class="dica">Ctrl+Enter executa</span></div>
+<pre class="saida"></pre>
+</div>
+</div>
+<nav class="navcap"><a href="cap2.html">← Cap. II: Raízes de Funções</a><a href="cap4.html">Cap. IV: Aproximação Polinomial →</a></nav>
+
+</main>
+<footer>Cálculo Numérico · Prof. Reinaldo de Marchi · Instituto de Matemática e Estatística (IME/UFMT).
+Os programas rodam no seu navegador com o <a href="https://pyodide.org">Pyodide</a>; nada é instalado nem enviado.</footer>
+</body>
+</html>
